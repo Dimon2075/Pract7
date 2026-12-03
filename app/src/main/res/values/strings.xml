@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">Трекер привычек</string>
+    <string name="title_habits">Мои привычки</string>
+    <string name="title_add_habit">Новая привычка</string>
+    <string name="title_calendar">Календарь отметок</string>
+
+    <string name="hint_habit_name">Название привычки</string>
+    <string name="label_goal">Цель выполнения</string>
+    <string name="goal_daily">Раз в день</string>
+    <string name="goal_weekly">Раз в неделю</string>
+
+    <string name="btn_save">Сохранить</string>
+    <string name="btn_add_habit">Добавить привычку</string>
+    <string name="btn_remind">Напомнить</string>
+    <string name="btn_calendar">История</string>
+
+    <string name="counter_format">%1$d / 30</string>
+    <string name="streak_format">Серия: %1$d дн.</string>
+    <string name="completed_today">Выполнено сегодня</string>
+    <string name="empty_habits">Привычек пока нет. Добавьте первую!</string>
+    <string name="empty_history">Отметок пока нет.</string>
+
+    <string name="error_empty_name">Введите название привычки</string>
+    <string name="error_duplicate_name">Такая привычка уже существует</string>
+    <string name="error_max_length">Максимум 30 символов</string>
+
+    <string name="notif_channel_name">Напоминания о привычках</string>
+    <string name="notif_title">Пора выполнить привычку!</string>
+    <string name="notif_text">Не забудьте отметить прогресс за сегодня</string>
+    <string name="permission_denied_notif">Разрешение на уведомления отклонено</string>
+    <string name="notif_sent">Напоминание отправлено</string>
+</resources>
