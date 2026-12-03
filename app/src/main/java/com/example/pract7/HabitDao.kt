@@ -7,6 +7,8 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface HabitDao {
+    @Query("DELETE FROM habits WHERE id = :habitId")
+    suspend fun deleteHabitById(habitId: Long)
     @Query("SELECT * FROM habits ORDER BY id DESC")
     fun observeAllHabits(): Flow<List<HabitEntity>>
 

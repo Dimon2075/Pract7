@@ -22,4 +22,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             repository.toggleCheckIn(habitId, today, isDone)
         }
     }
+    fun deleteHabit(habitId: Long) {
+        viewModelScope.launch {
+            repository.deleteHabit(habitId)
+        }
+    }
+
 }

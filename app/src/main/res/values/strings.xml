@@ -29,4 +29,10 @@
     <string name="notif_text">Не забудьте отметить прогресс за сегодня</string>
     <string name="permission_denied_notif">Разрешение на уведомления отклонено</string>
     <string name="notif_sent">Напоминание отправлено</string>
+
+    <string name="delete_habit_cd">Удалить привычку</string>
+    <string name="delete_dialog_title">Удалить привычку?</string>
+    <string name="delete_dialog_message">Привычка «%1$s» и вся её история отметок будут удалены.</string>
+    <string name="delete_confirm">Удалить</string>
+    <string name="delete_cancel">Отмена</string>
 </resources>

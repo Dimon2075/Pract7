@@ -68,4 +68,8 @@ class HabitRepository(private val dao: HabitDao) {
         }
         return streak
     }
+    suspend fun deleteHabit(habitId: Long) {
+        dao.deleteHabitById(habitId)
+    }
+
 }

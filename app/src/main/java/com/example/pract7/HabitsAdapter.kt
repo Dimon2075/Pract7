@@ -4,13 +4,14 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.example.pract7.R
+
 import com.example.pract7.databinding.ItemHabitBinding
-import com.example.pract7.HabitUiModel
+
 
 class HabitsAdapter(
     private val onToggleDone: (Long, Boolean) -> Unit,
-    private val onOpenHistory: (Long) -> Unit
+    private val onOpenHistory: (Long) -> Unit,
+    private val onDeleteClick: (HabitUiModel) -> Unit
 ) : ListAdapter<HabitUiModel, HabitsAdapter.HabitViewHolder>(DiffCallback) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): HabitViewHolder {
@@ -29,15 +30,13 @@ class HabitsAdapter(
     ) : RecyclerView.ViewHolder(binding.root) {
 
         fun bind(item: HabitUiModel) {
-            val ctx = binding.root.context
             binding.tvHabitName.text = item.name
-
             val goalLabel = if (item.goalType == "DAILY") {
-                ctx.getString(R.string.goal_daily)
+                "Раз в день"
             } else {
-                ctx.getString(R.string.goal_weekly)
+                "Раз в неделю"
             }
-            val streakLabel = ctx.getString(R.string.streak_format, item.streak)
+            val streakLabel = "Серия: ${item.streak} дн."
             binding.tvHabitMeta.text = "$goalLabel • $streakLabel"
 
             binding.cbDoneToday.setOnCheckedChangeListener(null)
@@ -48,6 +47,10 @@ class HabitsAdapter(
 
             binding.btnHistory.setOnClickListener {
                 onOpenHistory(item.id)
+            }
+
+            binding.btnDelete.setOnClickListener {
+                onDeleteClick(item)
             }
         }
     }

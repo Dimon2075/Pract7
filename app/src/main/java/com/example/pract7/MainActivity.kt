@@ -30,11 +30,19 @@ class MainActivity : AppCompatActivity() {
     private val viewModel: MainViewModel by viewModels()
 
     private val adapter = HabitsAdapter(
-        onToggleDone = { habitId, isDone -> viewModel.toggleToday(habitId, isDone) },
+        onToggleDone = { habitId, isDone ->
+            viewModel.toggleToday(habitId, isDone)
+        },
         onOpenHistory = { habitId ->
             startActivity(CalendarActivity.newIntent(this, habitId))
+        },
+        onDeleteClick = { habit ->
+            showDeleteConfirmationDialog(habit)
         }
     )
+
+
+
 
     // Activity Result API для добавления привычки
     private val addHabitLauncher = registerForActivityResult(
@@ -138,6 +146,16 @@ class MainActivity : AppCompatActivity() {
             val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             manager.createNotificationChannel(channel)
         }
+    }
+    private fun showDeleteConfirmationDialog(habit: HabitUiModel) {
+        com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.delete_dialog_title)
+            .setMessage(getString(R.string.delete_dialog_message, habit.name))
+            .setNegativeButton(R.string.delete_cancel, null)
+            .setPositiveButton(R.string.delete_confirm) { _, _ ->
+                viewModel.deleteHabit(habit.id)
+            }
+            .show()
     }
 
     companion object {
